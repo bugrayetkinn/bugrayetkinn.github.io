@@ -2,22 +2,127 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PUSHER: Shove Your Friends</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10112e">
+<title>PUSHER: Online Sumo Party Game for iPhone &amp; Android</title>
+<meta name="description" content="Shove your friends off the arena. PUSHER is a free 3D sumo party game: 1v1, teams up to 6v6, free-for-all, or offline against bots.">
+<link rel="canonical" href="https://bugrayetkinn.github.io/">
+<link rel="alternate" hreflang="en" href="https://bugrayetkinn.github.io/">
+<link rel="alternate" hreflang="tr" href="https://bugrayetkinn.github.io/tr/">
+<link rel="alternate" hreflang="x-default" href="https://bugrayetkinn.github.io/">
+<meta name="apple-itunes-app" content="app-id=6846866337">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bugrayetkinn.github.io/">
+<meta property="og:title" content="PUSHER: Shove Your Friends">
+<meta property="og:description" content="Free online sumo party game for iPhone and Android.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://bugrayetkinn.github.io/get/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/get/icon.png">
+<link rel="apple-touch-icon" href="/get/icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","MobileApplication"],"name":"PUSHER","alternateName":["Pusher: Shove Your Friends","Pusher: Online Sumo Party","Pusher: Online Sumo Parti"],"url":"https://bugrayetkinn.github.io/","image":"https://bugrayetkinn.github.io/get/icon.png","operatingSystem":"iOS, Android","applicationCategory":"GameApplication","genre":["Party","Sumo","Multiplayer"],"playMode":["MultiPlayer","SinglePlayer"],"inLanguage":["en","tr"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://apps.apple.com/app/id6846866337","https://play.google.com/store/apps/details?id=com.pushergame.pusher"]}</script>
 <style>
-body{margin:0;background:#141938;color:#E8ECFA;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-main{max-width:42rem;margin:0 auto;padding:3rem 1.25rem 4rem}
-h1{font-size:2.2rem;line-height:1.2;margin:0 0 .5rem}
-a{color:#6FA3FF} .tr{margin-top:2rem;padding-top:1.5rem;border-top:1px solid #3A4478}
+@font-face{font-family:Grandstander;src:url(/get/Grandstander-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
+:root{--navy:#1B2148;--yellow:#FFD45C;--soft:#AEB7D8;--green:#3DDC84;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:#10112e;color:#fff;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#10112e}
+.bg video{width:100%;height:100%;object-fit:cover;opacity:.2;transform:scale(1.08)}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,17,46,.5) 0%,rgba(16,17,46,.8) 55%,rgba(40,32,80,.95) 100%)}
+main{max-width:30rem;margin:0 auto;padding:max(1.75rem,env(safe-area-inset-top)) 1.25rem 2.5rem}
+
+/* Başlık: ikon + ad yan yana, az yer kaplar */
+.brand{display:flex;align-items:center;gap:1rem}
+.brand img{width:72px;height:72px;border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.45);flex:none}
+h1{font:800 2.6rem/1 Grandstander,system-ui,sans-serif;margin:0;letter-spacing:.02em;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tag{margin:.3rem 0 0;color:var(--soft);font-weight:700}
+
+/* İndirme düğmeleri: ilk bakışta, büyük, tek dokunuş */
+.stores{display:flex;flex-direction:column;gap:.8rem;margin-top:1.5rem}
+.store{position:relative;display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border-radius:22px;background:rgba(27,33,72,.8);border:2px solid var(--line);color:#fff;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .15s,border-color .15s}
+.store:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.4)}
+.store:active{transform:scale(.98)}
+.logo{flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:15px;background:#fff}
+.logo svg{width:32px;height:32px}
+.logo.appstore{background:linear-gradient(180deg,#1BB9F6,#1771E6)}
+.logo.appstore svg{width:34px;height:34px}
+.txt{display:flex;flex-direction:column;flex:1;min-width:0}
+.os{font:800 1.75rem/1.05 Grandstander,system-ui,sans-serif}
+.sub{color:var(--soft);font-weight:700;font-size:.92rem}
+.go{flex:none;display:flex;align-items:center;gap:.35rem;padding:.55rem .9rem .55rem .75rem;border-radius:999px;background:#fff;color:var(--navy);font-weight:800;font-size:.95rem}
+.go svg{width:18px;height:18px}
+.store.me{background:var(--yellow);border-color:var(--yellow);color:var(--navy);box-shadow:0 14px 34px rgba(255,212,92,.25)}
+.store.me .sub{color:rgba(27,33,72,.75)}
+.store.me .go{background:var(--navy);color:var(--yellow)}
+.badge{display:none;position:absolute;top:-.65rem;right:1rem;padding:.1rem .65rem;border-radius:999px;background:var(--navy);color:var(--yellow);border:2px solid var(--yellow);font-size:.72rem;font-weight:800}
+.store.me .badge{display:block}
+
+.new{display:inline-block;margin-top:1.5rem;padding:.35rem .9rem;border-radius:999px;background:rgba(255,212,92,.15);border:1px solid rgba(255,212,92,.5);color:var(--yellow);font-weight:800;font-size:.9rem}
+.shot{margin:1.5rem auto 0;border:6px solid #fff;border-radius:24px;overflow:hidden;transform:rotate(-2deg);box-shadow:0 20px 46px rgba(0,0,0,.5)}
+.shot img{display:block;width:100%;height:auto}
+.feats{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.feats li{padding:.35rem .8rem;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:#E8ECFA;font-size:.88rem;font-weight:700}
+footer{max-width:30rem;margin:0 auto;padding:0 1.25rem max(1.25rem,env(safe-area-inset-bottom));text-align:left;color:var(--soft);font-size:.82rem}
+footer a{color:var(--soft)}
+
+@media (min-width:900px){
+  main{max-width:66rem;min-height:100vh;display:grid;grid-template-columns:25rem 1fr;grid-template-areas:"brand shot" "stores shot" "new shot" "feats shot";column-gap:4.5rem;align-content:center;padding:3rem 2.5rem}
+  .brand{grid-area:brand}.stores{grid-area:stores}.feats{grid-area:feats}
+  footer{position:fixed;left:1.5rem;bottom:1.25rem;max-width:none;margin:0;padding:0}
+  .new{grid-area:new;justify-self:start}
+  .shot{grid-area:shot;align-self:center;margin:0;transform:rotate(-3deg)}
+}
+@media (prefers-reduced-motion:reduce){.bg video{display:none}.store{transition:none}}
+
+.stores .badge{display:none}
+.shot{transform:none}
+section h2{font:800 1.35rem/1.2 Grandstander,system-ui,sans-serif;margin:1.75rem 0 .3rem;color:var(--yellow)}
+section p,.lead{margin:0;color:#E8ECFA}
+.lead{margin-top:1.25rem;font-size:1.1rem}
+main.page{display:block;max-width:42rem;min-height:0}
+footer{position:static;margin:0 auto;max-width:42rem}
 </style>
 </head>
 <body>
-<main>
-<h1>PUSHER</h1>
-<p>Shove your friends off the arena. A fast online party game for iPhone and Android.</p>
-<p><a href="https://apps.apple.com/app/id6846866337">Download on the App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.pushergame.pusher">Get it on Google Play</a></p>
-<p><a href="https://pusher-backend.pushergame.workers.dev/privacy">Privacy Policy</a> · <a href="https://pusher-backend.pushergame.workers.dev/delete-account">Delete your account</a> · <a href="mailto:bugrayetkinn@gmail.com">Contact</a></p>
-<p class="tr" lang="tr">Arkadaşlarını arenadan it. iPhone ve Android için hızlı bir online parti oyunu. <a href="https://pusher-backend.pushergame.workers.dev/privacy#tr">Gizlilik Politikası</a> · <a href="https://pusher-backend.pushergame.workers.dev/delete-account">Hesabını sil</a></p>
+<main class="page">
+  <header class="brand">
+    <img src="/get/icon.png" alt="" width="72" height="72">
+    <div><h1>PUSHER</h1><p class="tag">Online sumo party game</p></div>
+  </header>
+  <p class="lead">Shove your friends off the arena and be the last one standing. Free on iPhone, iPad and Android.</p>
+  <div class="stores">
+    <a class="store" id="ios" href="https://apps.apple.com/app/id6846866337">
+      <span class="badge">Your device</span>
+      <span class="logo appstore"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M13.1 6.2 7.6 15.8"/><path d="M10.9 6.2l5.5 9.6"/><path d="M6.2 13.1h8.4"/><path d="M16.6 13.1h1.4"/><path d="M6.6 17.6l-.5.8"/></g></svg></span>
+      <span class="txt"><span class="os">iOS</span><span class="sub">App Store</span></span>
+      <span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10.5 5 5 5-5"/><path d="M5 20h14"/></svg><span>Get</span></span>
+    </a>
+    <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.pushergame.pusher">
+      <span class="badge">Your device</span>
+      <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M4.6 2.6v18.8L14 12z"/><path fill="#34A853" d="M4.6 2.6 17.3 9.4 14 12z"/><path fill="#EA4335" d="M4.6 21.4 14 12l3.3 2.6z"/><path fill="#FBBC04" d="M17.3 9.4 21 11.5c.4.2.4.8 0 1L17.3 14.6 14 12z"/></svg></span>
+      <span class="txt"><span class="os">Android</span><span class="sub">Google Play</span></span>
+      <span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10.5 5 5 5-5"/><path d="M5 20h14"/></svg><span>Get</span></span>
+    </a>
+  </div>
+  <div class="shot"><img src="/get/hero.jpg" alt="Players pushing each other off the PUSHER arena" width="1000" height="671"></div>
+  <section>
+    <h2>Play with friends</h2>
+    <p>Create a room and send the 6-digit code. Play 1v1, teams from 2v2 to 6v6, or a free-for-all with 3 to 14 players. No sign-in needed.</p>
+  </section>
+  <section>
+    <h2>Climb the leagues</h2>
+    <p>Ranked 1v1 matches, from Bronze to Diamond. Sign in to play ranked. If no one is around, you’ll play a computer opponent.</p>
+  </section>
+  <section>
+    <h2>Every character has its own power</h2>
+    <p>Pick a character, use its power and dress it up in the shop.</p>
+  </section>
+  <section>
+    <h2>No internet?</h2>
+    <p>Play offline against 1 to 4 bots.</p>
+  </section>
 </main>
+<footer><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a> · <a href="https://pusher-backend.pushergame.workers.dev/privacy">Privacy Policy</a> · <a href="https://pusher-backend.pushergame.workers.dev/delete-account">Delete your account</a> · <a href="mailto:bugrayetkinn@gmail.com">Contact</a></footer>
 </body>
 </html>

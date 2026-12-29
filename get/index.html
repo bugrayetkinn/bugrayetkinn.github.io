@@ -6,10 +6,11 @@
 <meta name="theme-color" content="#10112e">
 <title>PUSHER: iOS &amp; Android</title>
 <meta name="description" content="PUSHER: online sumo party game. Free on iPhone, iPad and Android.">
+<link rel="canonical" href="https://bugrayetkinn.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bugrayetkinn.github.io/get/">
 <meta property="og:title" content="PUSHER: Shove Your Friends">
-<meta property="og:description" content="Free on iOS &amp; Android. Ranked matches and leagues are here!">
+<meta property="og:description" content="Free on iOS &amp; Android. New characters, powers and a shop!">
 <meta property="og:image" content="https://bugrayetkinn.github.io/get/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -95,7 +96,7 @@ footer a{color:var(--soft)}
     </a>
   </div>
 
-  <span class="new" data-tr="🏆 YENİ: Sıralı maç ve ligler">🏆 NEW: Ranked matches &amp; leagues</span>
+  <span class="new" data-tr="YENİ: Karakter güçleri ve mağaza">NEW: Character powers &amp; shop</span>
 
   <div class="shot"><img src="hero.jpg" alt="PUSHER gameplay" width="1000" height="671"></div>
 
@@ -111,14 +112,15 @@ footer a{color:var(--soft)}
 <footer><a href="/">bugrayetkinn.github.io</a> · <a href="https://pusher-backend.pushergame.workers.dev/privacy" data-tr="Gizlilik">Privacy</a></footer>
 <script>
 // Telefonu tanır: o mağazanın düğmesini öne çıkarıp ilk sıraya alır ve mağazaya yönlendirir.
-// Bilgisayarda iki düğme görünür. ?s=instagram gibi bir kaynak Play'e utm_source olarak geçer. Veri toplanmaz.
+// Bilgisayarda iki düğme görünür. ?s=instagram kaynağı Play'e utm_source, ?m=video türü utm_medium olarak geçer. Veri toplanmaz.
 // ?stay=1: yönlendirme olmadan sayfayı görmek için (deneme).
 (function () {
   var ua = navigator.userAgent || "";
   var q = new URLSearchParams(location.search);
   var src = (q.get("s") || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 30);
+  var med = (q.get("m") || "social").replace(/[^a-z0-9_-]/gi, "").slice(0, 20);
   var ios = document.getElementById("ios"), android = document.getElementById("android");
-  if (src) android.href += "&referrer=" + encodeURIComponent("utm_source=" + src + "&utm_medium=social");
+  if (src) android.href += "&referrer=" + encodeURIComponent("utm_source=" + src + "&utm_medium=" + med);
   if ((navigator.language || "").toLowerCase().indexOf("tr") === 0) {
     document.documentElement.lang = "tr";
     document.querySelectorAll("[data-tr]").forEach(function (el) { el.textContent = el.getAttribute("data-tr"); });
